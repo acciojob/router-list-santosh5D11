@@ -1,13 +1,18 @@
-
 import React from "react";
-import './../styles/App.css';
+import { BrowserRouter, Route, Switch } from "react-router-dom";
 
-const App = () => {
+import ItemList from "../pages/ItemList";
+import ItemDetail from "../pages/ItemDetail";
+
+function App() {
   return (
-    <div>
-        {/* Do not remove the main div */}
-    </div>
-  )
+    <BrowserRouter>
+      <Switch>
+        <Route exact path="/" component={ItemList} />
+        <Route exact path="/items/:id" component={ItemDetail} />
+      </Switch>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
